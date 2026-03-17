@@ -146,6 +146,11 @@ COPY --from=runtime-assets --chown=node:node /app/extensions ./extensions
 COPY --from=runtime-assets --chown=node:node /app/skills ./skills
 COPY --from=runtime-assets --chown=node:node /app/docs ./docs
 
+# Seed default config so the gateway binds to 0.0.0.0 (required for Traefik reverse proxy).
+# See: https://docs.openclaw.ai/install/docker (gateway.bind=lan)
+RUN mkdir -p /home/node/.openclaw
+COPY --chown=node:node openclaw.json /home/node/.openclaw/openclaw.json
+
 # Keep pnpm available in the runtime image for container-local workflows.
 # Use a shared Corepack home so the non-root `node` user does not need a
 # first-run network fetch when invoking pnpm.
